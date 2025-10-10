@@ -11,7 +11,6 @@ export default defineNuxtPlugin((nuxtApp) => {
       auth: { persistSession: false },
     }
   );
-
  return{
   provide: {
    supabase

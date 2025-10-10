@@ -1,3 +1,11 @@
+<script setup>
+import { inject, computed } from 'vue';
+
+// Lấy dữ liệu từ SupabaseDataProvider
+const teamMembers = inject('teamMembers');
+const visibleMembers = computed(() => teamMembers?.value?.slice(0, 4) ?? []);
+</script>
+
 <template>
   <section class="section">
     <div class="container">
@@ -31,62 +39,16 @@
       <div class="stack-xl"></div>
 
       <div class="row g-4 row-cols-1 row-cols-md-2 row-cols-lg-4">
-        <!-- Card 1 -->
-        <div class="col">
+        <div class="col" v-for="member in visibleMembers" :key="member.id">
           <div class="team-card h-100">
-            <img class="avatar" src="/images/te1.jpg" alt="Coriss Ambady" />
-            <h5 class="mb-1" style="font-weight:600;">Coriss Ambady</h5>
-            <div class="role mb-3">FINANCIAL ANALYST</div>
-            <p class="bio mb-4">Fermentum massa justo sit amet risus morbi leo.</p>
+            <img class="avatar" :src="member.image_url" :alt="member.title" />
+            <h5 class="mb-1" style="font-weight:600;">{{ member.title }}</h5>
+            <div class="role mb-3">{{ member.position?.toUpperCase() || 'TEAM MEMBER' }}</div>
+            <p class="bio mb-4">{{ member.description }}</p>
             <div class="social">
               <span class="chip-icon chip-blue" title="social"></span>
               <span class="chip-icon chip-cyan" title="social"></span>
               <span class="chip-icon chip-pink" title="social"></span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Card 2 -->
-        <div class="col">
-          <div class="team-card h-100">
-            <img class="avatar" src="/images/te2.jpg" alt="Cory Zamora" />
-            <h5 class="mb-1" style="font-weight:600;">Cory Zamora</h5>
-            <div class="role mb-3">MARKETING SPECIALIST</div>
-            <p class="bio mb-4">Fermentum massa justo sit amet risus morbi leo.</p>
-            <div class="social">
-              <span class="chip-icon chip-blue"></span>
-              <span class="chip-icon chip-cyan"></span>
-              <span class="chip-icon chip-pink"></span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Card 3 -->
-        <div class="col">
-          <div class="team-card h-100">
-            <img class="avatar" src="/images/te3.jpg" alt="Nikolas Brooten" />
-            <h5 class="mb-1" style="font-weight:600;">Nikolas Brooten</h5>
-            <div class="role mb-3">SALES MANAGER</div>
-            <p class="bio mb-4">Fermentum massa justo sit amet risus morbi leo.</p>
-            <div class="social">
-              <span class="chip-icon chip-blue"></span>
-              <span class="chip-icon chip-cyan"></span>
-              <span class="chip-icon chip-pink"></span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Card 4 -->
-        <div class="col">
-          <div class="team-card h-100">
-            <img class="avatar" src="/images/te4.jpg" alt="Jackie Sanders" />
-            <h5 class="mb-1" style="font-weight:600;">Jackie Sanders</h5>
-            <div class="role mb-3">INVESTMENT PLANNER</div>
-            <p class="bio mb-4">Fermentum massa justo sit amet risus morbi leo.</p>
-            <div class="social">
-              <span class="chip-icon chip-blue"></span>
-              <span class="chip-icon chip-cyan"></span>
-              <span class="chip-icon chip-pink"></span>
             </div>
           </div>
         </div>
@@ -107,30 +69,41 @@
   }
 
   body {
-     background-color: #f9fcff; color: var(--primary-ink);
-     font-family: 'Quicksand', sans-serif;    
-    }
+    background-color: #f9fcff;
+    color: var(--primary-ink);
+    font-family: 'Quicksand', sans-serif;
+  }
 
-  .section { padding: 64px 0 32px; }
+  .section {
+    padding: 64px 0 32px;
+  }
 
   .eyebrow {
     letter-spacing: 0.12em;
-    font-weight: 600; /* giảm từ 700 */
+    font-weight: 600;
     font-size: 0.85rem;
     color: #58a6ff;
   }
 
   .headline {
-    font-weight: 600; /* giảm từ 800 */
+    font-weight: 600;
     font-size: clamp(2rem, 3.8vw, 3.25rem);
     line-height: 1.15;
   }
 
-  .lead-muted { color: var(--muted-ink); max-width: 560px; }
+  .lead-muted {
+    color: var(--muted-ink);
+    max-width: 560px;
+  }
 
-  /* Stats */
-  .stat-wrap { gap: clamp(24px, 5vw, 80px); }
-  .stat { text-align: center; }
+  .stat-wrap {
+    gap: clamp(24px, 5vw, 80px);
+  }
+
+  .stat {
+    text-align: center;
+  }
+
   .stat .icon {
     width: 72px;
     height: 72px;
@@ -141,31 +114,35 @@
     margin: 0 auto 14px;
     position: relative;
   }
+
   .stat .icon .square {
     width: 22px;
     height: 22px;
     border-radius: 6px;
     border: 2px solid #9ecbff;
   }
+
   .stat .value {
-    font-weight: 600; /* giảm từ 800 */
+    font-weight: 600;
     font-size: clamp(2rem, 3vw, 2.5rem);
   }
-  .stat .label { color: var(--muted-ink); margin-top: 4px; }
+  .stat .label {
+    color: var(--muted-ink);
+    margin-top: 4px;
+  }
 
-  /* Cards */
   .team-card {
     border: 0;
-    border-radius: 22px; /* Đã áp dụng bo góc */
+    border-radius: 22px;
     box-shadow: var(--card-shadow);
     padding: 32px 28px;
-    background: #fff; /* Nền trắng đã được áp dụng */
+    background: #fff;
     height: 100%;
-    transition: transform 0.3s ease; /* Thêm hiệu ứng hover nhẹ */
+    transition: transform 0.3s ease;
   }
 
   .team-card:hover {
-    transform: translateY(-5px); /* Nổi lên khi hover */
+    transform: translateY(-5px);
   }
 
   .avatar {
@@ -176,15 +153,24 @@
     margin-bottom: 16px;
     object-fit: cover;
   }
+
   .role {
     font-size: 0.9rem;
     letter-spacing: 0.08em;
     color: #8aa0b7;
-    font-weight: 500; /* giảm từ 700 */
+    font-weight: 500;
   }
-  .bio { color: var(--muted-ink); font-weight: 400; }
 
-  .social { display: flex; gap: 14px; }
+  .bio {
+    color: var(--muted-ink);
+    font-weight: 400;
+  }
+
+  .social {
+    display: flex;
+    gap: 14px;
+  }
+
   .chip-icon {
     width: 16px;
     height: 16px;
@@ -192,15 +178,30 @@
     border: 2px solid currentColor;
     display: inline-block;
   }
-  .chip-blue { color: #6fb6ff; }
-  .chip-cyan { color: #7be0ff; }
-  .chip-pink { color: #ff9ac2; }
 
-  /* Helpers for spacing similar to the reference */
-  .stack-lg { margin-top: 40px; }
-  .stack-xl { margin-top: 56px; }
+  .chip-blue {
+    color: #6fb6ff;
+  }
+
+  .chip-cyan {
+    color: #7be0ff;
+  }
+
+  .chip-pink {
+    color: #ff9ac2;
+  }
+
+  .stack-lg {
+    margin-top: 40px;
+  }
+
+  .stack-xl {
+    margin-top: 56px;
+  }
 
   @media (min-width: 992px) {
-    .intro-col { padding-right: 56px; }
+    .intro-col {
+      padding-right: 56px;
+    }
   }
 </style>

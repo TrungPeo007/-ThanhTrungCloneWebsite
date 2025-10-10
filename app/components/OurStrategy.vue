@@ -1,3 +1,12 @@
+<script setup>
+const props = defineProps({
+  steps: {
+    type: Array,
+    default: () => [],
+  },
+});
+</script>
+
 <template>
   <section class="py-5">
     <div class="container">
@@ -5,38 +14,27 @@
         <!-- Left -->
         <div class="col-md-6 mb-4 mb-md-0">
           <p class="section-subtitle">Our Strategy</p>
-          <h2 class="section-title">Here are 3 working steps to<br>organize our projects.</h2>
+          <h2 class="section-title">Here are {{ steps.length }} working steps to<br>organize our projects.</h2>
           <p class="section-text">
-            Aenean eu leo quam. Pellentesque ornare sem lacinia quam venenatis vestibulum. Etiam porta sem malesuada magna mollis euismod. 
-            Nullam id dolor id nibh ultricies vehicula ut id elit. Nullam quis risus eget urna mollis.
+            Aenean eu leo quam. Pellentesque ornare sem lacinia quam venenatis vestibulum...
           </p>
           <p class="section-text">
-            Nullam id dolor id nibh ultricies vehicula ut id elit. Vestibulum id ligula porta felis euismod semper. 
-            Aenean lacinia bibendum nulla sed consectetur.
+            Nullam id dolor id nibh ultricies vehicula ut id elit...
           </p>
           <button class="btn btn-learn">Learn More</button>
         </div>
+
         <!-- Right -->
         <div class="col-md-6">
-          <div class="step-box step-1">
-            <div class="step-number">01</div>
+          <div
+            v-for="(step, index) in steps"
+            :key="step.id"
+            :class="`step-box step-${index + 1}`"
+          >
+            <div class="step-number">{{ String(index + 1).padStart(2, '0') }}</div>
             <div>
-              <h5 class="step-title">Collect Ideas</h5>
-              <p class="step-text">Nulla vitae elit libero pharetra augue dapibus.</p>
-            </div>
-          </div>
-          <div class="step-box step-2">
-            <div class="step-number">02</div>
-            <div>
-              <h5 class="step-title">Data Analysis</h5>
-              <p class="step-text">Vivamus sagittis lacus vel augue laoreet.</p>
-            </div>
-          </div>
-          <div class="step-box step-3">
-            <div class="step-number">03</div>
-            <div>
-              <h5 class="step-title">Finalize Product</h5>
-              <p class="step-text">Cras mattis consectetur purus sit amet.</p>
+              <h5 class="step-title">{{ step.title }}</h5>
+              <p class="step-text">{{ step.description }}</p>
             </div>
           </div>
         </div>
@@ -46,12 +44,6 @@
 </template>
 
 <style scoped>
-body {
-  font-family: 'Quicksand', sans-serif;
-  background-color: #ffffff;
-  color: #444;
-}
-
 .section-subtitle {
   color: #5e9edf;
   font-size: 0.8rem;
@@ -82,16 +74,16 @@ body {
   padding: 10px 25px;
   border: none;
   margin-top: 15px;
-  transition: all 0.3s ease; /* Hiệu ứng mượt cho button */
-  position: relative; /* Để hỗ trợ pseudo-element */
-  overflow: hidden; /* Ẩn phần tràn của underline */
-  z-index: 1; /* Đảm bảo button nằm trên underline */
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
 }
 
 .btn-learn:hover {
-  background-image: linear-gradient(45deg, #5e9edf, #2980b9); /* Gradient khi hover */
-  transform: translateY(-3px); /* Nổi lên khi hover */
-  box-shadow: 0 5px 15px rgba(94, 158, 223, 0.4); /* Bóng nổi bật */
+  background-image: linear-gradient(45deg, #5e9edf, #2980b9);
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(94, 158, 223, 0.4);
 }
 
 .btn-learn::after {
@@ -100,14 +92,14 @@ body {
   bottom: 0;
   left: 0;
   width: 0;
-  height: 2px; /* Độ dày của underline */
-  background: #fff; /* Màu underline */
-  transition: width 0.5s ease-in-out; /* Tạo hiệu ứng tràn từ từ */
-  z-index: -1; /* Đặt dưới button */
+  height: 2px;
+  background: #fff;
+  transition: width 0.5s ease-in-out;
+  z-index: -1;
 }
 
 .btn-learn:hover::after {
-  width: 100%; /* Tràn từ trái sang phải khi hover */
+  width: 100%;
 }
 
 .step-box {
@@ -149,6 +141,6 @@ body {
 }
 
 .step-1 { margin-left: 0; }
-.step-2 { margin-left: 50px; }  
+.step-2 { margin-left: 50px; }
 .step-3 { margin-left: 25px; }
 </style>
